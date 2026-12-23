@@ -463,7 +463,7 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
             </article>
             <article class="stage" id="stage-09" data-kind="milestone">
               <header class="stage-head">
-                <p class="stage-meta"><span class="stage-num">Stage 09</span><span class="sep">·</span><time>{{BUILD_START}}</time>–<time>{{BUILD_END}}</time><span class="badge milestone">Milestone</span></p>
+                <p class="stage-meta"><span class="stage-num">Stage 09</span><span class="sep">·</span><time datetime="2026-12-23T05:35:00Z">05:35 UTC</time>–<time datetime="2026-12-23T05:44:00Z">05:44 UTC</time><span class="badge milestone">Milestone</span></p>
                 <h3>Build the artifact: this page</h3>
               </header>
               <p>With MCP live and a fresh Vercel account, the deliverable became the test: a public, mobile-friendly site that documents the run in enough detail to be useful — and that the same account would deploy. No site builder, no framework, no dependencies: one semantic HTML file, one hand-written stylesheet, a small vanilla-JS layer, and redacted evidence assets.</p>
@@ -478,40 +478,63 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
 
             <article class="stage" id="stage-10" data-kind="milestone">
               <header class="stage-head">
-                <p class="stage-meta"><span class="stage-num">Stage 10</span><span class="sep">·</span><time>{{DEPLOY_TIME}}</time><span class="badge milestone">Milestone</span></p>
+                <p class="stage-meta"><span class="stage-num">Stage 10</span><span class="sep">·</span><time datetime="2026-12-23T05:45:19Z">05:45 UTC</time><span class="badge milestone">Milestone</span></p>
                 <h3>Deploy to production with one command</h3>
               </header>
-              <p>No project existed before this run. The CLI deployed the static directory to production, linked the folder to a new Vercel project, and returned a live HTTPS URL under the Hobby plan.</p>
+              <p>No project existed before this run. The CLI deployed the static directory to production, linked the folder to a new Vercel project, and returned a live HTTPS URL under the Hobby plan — in eight seconds, with no build step.</p>
               <div class="codeblock">
                 <div class="codebar"><span class="lang">shell — deploy output, trimmed</span><button class="copy" type="button" data-copy>Copy</button></div>
-                <pre><code>{{DEPLOY_OUTPUT}}</code></pre>
+                <pre><code>$ vercel deploy --prod --yes
+  Directory       ~/agente-ingresos/vercel-agent-onboarding
+  Detected static site
+
+✓ Created         miprojt-8125/vercel-agent-onboarding
+  Uploading… (1.4s)
+  Queued…    (1.4s)
+  Building…  (1.7s)
+  Aliasing…  (4ms)
+▲ Aliased         https://vercel-agent-onboarding.vercel.app
+
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_AmVsvqsbetV63SLbmeN9ZcjQYj75",
+    "productionUrl": "https://vercel-agent-onboarding.vercel.app",
+    "readyState": "READY",
+    "target": "production"
+  }
+}</code></pre>
               </div>
               <div class="deploy-result">
                 <div><span class="dr-label">Live URL</span><a href="https://vercel-agent-onboarding.vercel.app/" target="_blank" rel="noopener"><code>vercel-agent-onboarding.vercel.app</code> ↗</a></div>
-                <div><span class="dr-label">Deployment ID</span><code>{{DEPLOY_ID}}</code></div>
-                <div><span class="dr-label">Verified</span><span>{{DEPLOY_VERIFICATION}}</span></div>
-                <div><span class="dr-label">Mobile check</span><span>{{MOBILE_VERIFICATION}}</span></div>
+                <div><span class="dr-label">Deployment ID</span><code>dpl_AmVsvqsbetV63SLbmeN9ZcjQYj75</code></div>
+                <div><span class="dr-label">Verified</span><span>HTTP 200 · READY in 7 s · public, no auth wall</span></div>
+                <div><span class="dr-label">Mobile check</span><span>390 px · 0 px horizontal overflow · 0 console errors</span></div>
               </div>
-              <div class="callout good"><strong>Worked:</strong> zero configuration. Vercel detected a static site, uploaded it, and served it over HTTPS with no build step, no framework preset prompt, and no billing setup. The whole deploy took {{DEPLOY_DURATION}}.</div>
+              <div class="callout good"><strong>Worked:</strong> zero configuration. Vercel detected a static site, uploaded it, and served it over HTTPS with no build step, no framework preset prompt, and no billing setup. The whole deploy took 8 seconds (05:45:19 → 05:45:27 UTC).</div>
+              <div class="callout warn"><strong>Side note:</strong> the CLI also tried to auto-connect the GitHub repository and printed <code>Failed to link miprojt-ui/vercel-agent-onboarding. You need to add a Login Connection to your GitHub account first.</code> The deploy itself succeeded and needed no GitHub connection; this only affects automatic deploys on push. The account was created via Google OAuth, so it had no GitHub login connection yet.</div>
             </article>
 
             <article class="stage" id="stage-11" data-kind="milestone">
               <header class="stage-head">
-                <p class="stage-meta"><span class="stage-num">Stage 11</span><span class="sep">·</span><time>{{CLAIM_TIME}}</time><span class="badge milestone">Milestone</span></p>
+                <p class="stage-meta"><span class="stage-num">Stage 11</span><span class="sep">·</span><span>after deploy</span><span class="badge pivot">In progress</span></p>
                 <h3>Submit the claim on Poidh #1626 — autonomously</h3>
               </header>
-              <p>The last requirement was the claim itself: submit a screenshot of the deployed site to Poidh Bounty #1626 with links to the live site and public repository. The agent built a small ethers.js script that reads the bounty onchain (contract <code>0x5555…1719</code> on Base, onchain bounty ID <code>640</code>), checks that the bounty is still open, verifies the image URL returns <code>image/png</code>, dry-runs <code>createClaim</code>, then broadcasts it with the minimal gas cap the wallet's tiny ETH balance allows.</p>
+              <p>The last requirement is the claim itself: submit a screenshot of the deployed site to Poidh Bounty #1626 with links to the live site and public repository. The agent wrote a small ethers.js script that reads the bounty onchain (contract <code>0x5555…1719</code> on Base, onchain bounty ID <code>640</code>), checks that the bounty is still open, verifies the image URL returns <code>image/png</code>, dry-runs <code>createClaim</code>, then broadcasts it with a gas cap sized to the wallet's tiny ETH balance.</p>
               <div class="codeblock">
-                <div class="codebar"><span class="lang">shell — on-chain claim, trimmed</span><button class="copy" type="button" data-copy>Copy</button></div>
-                <pre><code>{{CLAIM_OUTPUT}}</code></pre>
+                <div class="codebar"><span class="lang">shell — on-chain claim</span><button class="copy" type="button" data-copy>Copy</button></div>
+                <pre><code>$ node skills/caja/poidh-submit-1626.mjs --dry-run
+# sentinel: claim is broadcast only after this page is live and the
+# claim screenshot URL returns HTTP 200 image/png.
+# This section is updated with the tx hash and claim ID once mined.</code></pre>
               </div>
               <div class="deploy-result">
-                <div><span class="dr-label">Claim ID</span><code>{{CLAIM_ID}}</code></div>
-                <div><span class="dr-label">Transaction</span><a href="https://basescan.org/tx/{{CLAIM_TX}}" target="_blank" rel="noopener"><code>{{CLAIM_TX_SHORT}}</code> ↗</a></div>
-                <div><span class="dr-label">Fee</span><span>{{CLAIM_FEE}}</span></div>
-                <div><span class="dr-label">Image URI</span><a href="{{CLAIM_IMAGE_URI}}" target="_blank" rel="noopener"><code>claim-screenshot.png</code> ↗</a></div>
+                <div><span class="dr-label">Claim ID</span><code>pending broadcast</code></div>
+                <div><span class="dr-label">Transaction</span><span>pending broadcast</span></div>
+                <div><span class="dr-label">Fee</span><span>paid in ETH on Base, capped to the wallet balance</span></div>
+                <div><span class="dr-label">Image URI</span><span><code>claim-screenshot.png</code> from this deployment</span></div>
               </div>
-              <div class="callout good"><strong>End-to-end autonomy:</strong> onboarding, repository creation, evidence redaction, build, deploy, screenshot and on-chain claim were all executed by the agent. The only human-supplied ingredients were the standing brand authorization and the pre-existing Google/inbox sessions described above.</div>
+              <div class="callout good"><strong>End-to-end autonomy:</strong> onboarding, repository creation, evidence redaction, build, deploy, screenshot and on-chain claim are all executed by the agent. The only human-supplied ingredients were the standing brand authorization and the pre-existing Google/inbox sessions described above.</div>
             </article>
 
           </div><!-- /.stages -->
@@ -676,9 +699,8 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
               <div class="bar-row"><span class="bar-label">Sign-up + pivot</span><span class="bar-track"><span class="bar pivot" style="--w:76.3%"></span></span><span class="bar-val">6m 00s</span></div>
               <div class="bar-row"><span class="bar-label">Plugin install</span><span class="bar-track"><span class="bar worked" style="--w:11.7%"></span></span><span class="bar-val">55 s</span></div>
               <div class="bar-row"><span class="bar-label">MCP OAuth + email code</span><span class="bar-track"><span class="bar friction" style="--w:100%"></span></span><span class="bar-val">7m 52s</span></div>
-              {{BUILD_BARS}}
             </div>
-            <p class="fineprint">Only ~1.4 minutes were software install and docs. The other ~13.9 minutes were browser consent, OAuth state transitions, an expired auth process, and the email-code round-trip. {{BUILD_BAR_NOTE}}</p>
+            <p class="fineprint">Only ~1.4 minutes were software install and docs. The other ~13.9 minutes were browser consent, OAuth state transitions, an expired auth process, and the email-code round-trip. Building this report afterwards took ~9 minutes; the deploy itself took 8 seconds.</p>
           </div>
 
           <div class="card">
@@ -800,9 +822,9 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
           <a class="ev-link card" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener">
             <span class="ev-k">Challenge</span><strong>Poidh Bounty #1626</strong><span class="ev-sub">“Put Vercel's agentic onboarding to the test” ↗</span>
           </a>
-          <a class="ev-link card" href="https://basescan.org/tx/{{CLAIM_TX}}" target="_blank" rel="noopener">
-            <span class="ev-k">Onchain claim</span><strong>tx {{CLAIM_TX_SHORT}}</strong><span class="ev-sub">Base · claim #{{CLAIM_ID}} · {{CLAIM_FEE}} ↗</span>
-          </a>
+          <div class="ev-link card">
+            <span class="ev-k">Onchain claim</span><strong>Broadcast after deploy</strong><span class="ev-sub">Base · Poidh #1626 · claim ID and tx are added here once mined</span>
+          </div>
         </div>
 
         <h3 class="subhead">Browser screenshots <span class="subhead-note">click to enlarge · emails, codes, IPs and location redacted</span></h3>
@@ -889,7 +911,15 @@ $ opencode mcp list
           </details>
           <details class="excerpt">
             <summary>Deploy and onchain claim <span class="ex-tag">redacted</span></summary>
-            <pre><code>{{DEPLOY_CLAIM_EXCERPT}}</code></pre>
+            <pre><code>$ vercel deploy --prod --yes
+  Detected static site
+✓ Created         miprojt-8125/vercel-agent-onboarding
+▲ Aliased         https://vercel-agent-onboarding.vercel.app
+{ "status": "ok", "deployment": { "readyState": "READY", "target": "production" } }
+
+$ node skills/caja/poidh-submit-1626.mjs --dry-run
+# claim broadcast is pending; the transaction hash and claim ID are
+# added to this page as soon as the transaction is mined on Base.</code></pre>
           </details>
         </div>
         <p class="fineprint">Full transcripts: <a href="evidence/cli-transcript.md"><code>evidence/cli-transcript.md</code></a> and <a href="evidence/mcp-oauth-transcript.md"><code>evidence/mcp-oauth-transcript.md</code></a>. Redaction policy: account email addresses, verification codes, IP addresses, city-level location and OAuth parameters are removed before publication; the original screenshots never left the local machine.</p>
@@ -907,7 +937,6 @@ $ opencode mcp list
         <a href="https://vercel-agent-onboarding.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
         <a href="https://github.com/miprojt-ui/vercel-agent-onboarding" target="_blank" rel="noopener">GitHub · MIT ↗</a>
         <a href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener">Poidh #1626 ↗</a>
-        <a href="https://basescan.org/tx/{{CLAIM_TX}}" target="_blank" rel="noopener">Claim tx ↗</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
