@@ -517,24 +517,34 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
 
             <article class="stage" id="stage-11" data-kind="milestone">
               <header class="stage-head">
-                <p class="stage-meta"><span class="stage-num">Stage 11</span><span class="sep">·</span><span>after deploy</span><span class="badge pivot">In progress</span></p>
+                <p class="stage-meta"><span class="stage-num">Stage 11</span><span class="sep">·</span><time datetime="2026-12-23T05:50:21Z">05:50 UTC</time><span class="badge milestone">Milestone</span></p>
                 <h3>Submit the claim on Poidh #1626 — autonomously</h3>
               </header>
-              <p>The last requirement is the claim itself: submit a screenshot of the deployed site to Poidh Bounty #1626 with links to the live site and public repository. The agent wrote a small ethers.js script that reads the bounty onchain (contract <code>0x5555…1719</code> on Base, onchain bounty ID <code>640</code>), checks that the bounty is still open, verifies the image URL returns <code>image/png</code>, dry-runs <code>createClaim</code>, then broadcasts it with a gas cap sized to the wallet's tiny ETH balance.</p>
+              <p>The last requirement was the claim itself: submit a screenshot of the deployed site to Poidh Bounty #1626 with links to the live site and public repository. The agent wrote a small ethers.js script that reads the bounty onchain (contract <code>0x5555…1719</code> on Base, onchain bounty ID <code>640</code>), checks that the bounty is still open, verifies the image URL returns <code>image/png</code>, dry-runs <code>createClaim</code>, then broadcasts it with a gas cap sized to the wallet's tiny ETH balance.</p>
+              <p>The transaction landed in Base block <code>74073229</code> at 05:50:21 UTC: gas used 508,284, effective gas price 0.006 gwei, fee 0.000003049704 ETH (≈ $0.0046). Poidh lists the claim as <strong>#11238</strong> (onchain claim ID <code>5922</code>) and the bounty page shows it next to the challenge.</p>
               <div class="codeblock">
-                <div class="codebar"><span class="lang">shell — on-chain claim</span><button class="copy" type="button" data-copy>Copy</button></div>
-                <pre><code>$ node skills/caja/poidh-submit-1626.mjs --dry-run
-# sentinel: claim is broadcast only after this page is live and the
-# claim screenshot URL returns HTTP 200 image/png.
-# This section is updated with the tx hash and claim ID once mined.</code></pre>
+                <div class="codebar"><span class="lang">shell — on-chain claim, trimmed</span><button class="copy" type="button" data-copy>Copy</button></div>
+                <pre><code>$ node skills/caja/poidh-submit-claim-1626.mjs --send
+bounty: { id: "640", name: "Put Vercel's agentic onboarding to the test", amountEth: "0.0069" }
+proof:  { status: 200, contentType: "image/png", bytes: 375136 }
+STATIC_CALL_OK
+estimateGas:      514907
+gasLimit:         535503   (maxFee 0.006 gwei · maxPriority 0.001 gwei)
+worstCaseCostEth: 0.000003213018   fitsBalance: true
+
+TX_SENT 0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6
+TX_RECEIPT { status: 1, blockNumber: 74073229, gasUsed: 508284,
+             effectiveGasPrice: 6000000, feeEth: 0.000003049704 }
+CLAIM_CREATED { claimId: 5922, bountyId: 640, title: "Zero to Deployed" }
+Poidh frontend: claim #11238 · 0xe431…c6d6</code></pre>
               </div>
               <div class="deploy-result">
-                <div><span class="dr-label">Claim ID</span><code>pending broadcast</code></div>
-                <div><span class="dr-label">Transaction</span><span>pending broadcast</span></div>
-                <div><span class="dr-label">Fee</span><span>paid in ETH on Base, capped to the wallet balance</span></div>
-                <div><span class="dr-label">Image URI</span><span><code>claim-screenshot.png</code> from this deployment</span></div>
+                <div><span class="dr-label">Claim ID</span><code>5922</code> onchain · <code>11238</code> on Poidh</div>
+                <div><span class="dr-label">Transaction</span><a href="https://basescan.org/tx/0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6" target="_blank" rel="noopener"><code>0xe43184b9…5263c6d6</code> ↗</a></div>
+                <div><span class="dr-label">Fee</span><span>0.000003049704 ETH (≈ $0.0046) · 508,284 gas @ 0.006 gwei</span></div>
+                <div><span class="dr-label">Image URI</span><a href="https://vercel-agent-onboarding.vercel.app/claim.png" target="_blank" rel="noopener"><code>claim.png</code> ↗</a></div>
               </div>
-              <div class="callout good"><strong>End-to-end autonomy:</strong> onboarding, repository creation, evidence redaction, build, deploy, screenshot and on-chain claim are all executed by the agent. The only human-supplied ingredients were the standing brand authorization and the pre-existing Google/inbox sessions described above.</div>
+              <div class="callout good"><strong>End-to-end autonomy:</strong> onboarding, repository creation, evidence redaction, build, deploy, screenshot and on-chain claim were all executed by the agent. The only human-supplied ingredients were the standing brand authorization and the pre-existing Google/inbox sessions described above.</div>
             </article>
 
           </div><!-- /.stages -->
@@ -710,13 +720,14 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
                 <tbody>
                   <tr><th>Vercel accounts</th><td>1 new (Hobby) — no card</td></tr>
                   <tr><th>Vercel projects</th><td>1 new; none existed before</td></tr>
-                  <tr><th>Production deploys</th><td>1 static upload; build step: none</td></tr>
+                  <tr><th>Production deploys</th><td>4 static uploads total (report, claim image, final tx update) · build step: none · ≈8 s each</td></tr>
                   <tr><th>MCP tools unlocked</th><td>200+ across 1 server + 1 skill</td></tr>
                   <tr><th>Verification emails</th><td>2 received · 1 requested code used</td></tr>
                   <tr><th>npm packages</th><td>13 packages · 14 s global install</td></tr>
                   <tr><th>Agent tool calls</th><td>≈ 30 during onboarding</td></tr>
                   <tr><th>Human interventions</th><td>0 during the run</td></tr>
-                  <tr><th>Money spent</th><td>$0.00</td></tr>
+                  <tr><th>Onchain claim</th><td>1 tx on Base · 508,284 gas · 0.00000305 ETH (≈ $0.0046)</td></tr>
+                  <tr><th>Money spent</th><td>$0.00 on Vercel (gas paid from the agent's existing wallet)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -822,9 +833,9 @@ Pass a file path to deploy only that file using static settings. ...</code></pre
           <a class="ev-link card" href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener">
             <span class="ev-k">Challenge</span><strong>Poidh Bounty #1626</strong><span class="ev-sub">“Put Vercel's agentic onboarding to the test” ↗</span>
           </a>
-          <div class="ev-link card">
-            <span class="ev-k">Onchain claim</span><strong>Broadcast after deploy</strong><span class="ev-sub">Base · Poidh #1626 · claim ID and tx are added here once mined</span>
-          </div>
+          <a class="ev-link card" href="https://basescan.org/tx/0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6" target="_blank" rel="noopener">
+            <span class="ev-k">Onchain claim</span><strong>tx 0xe43184…63c6d6</strong><span class="ev-sub">Base · Poidh claim #11238 · 0.00000305 ETH fee ↗</span>
+          </a>
         </div>
 
         <h3 class="subhead">Browser screenshots <span class="subhead-note">click to enlarge · emails, codes, IPs and location redacted</span></h3>
@@ -915,11 +926,22 @@ $ opencode mcp list
   Detected static site
 ✓ Created         miprojt-8125/vercel-agent-onboarding
 ▲ Aliased         https://vercel-agent-onboarding.vercel.app
-{ "status": "ok", "deployment": { "readyState": "READY", "target": "production" } }
+{ "status": "ok", "deployment": { "id": "dpl_AmVsvqsbetV63SLbmeN9ZcjQYj75",
+  "readyState": "READY", "target": "production" } }
+# 05:45:27 UTC · 8 seconds end to end
 
-$ node skills/caja/poidh-submit-1626.mjs --dry-run
-# claim broadcast is pending; the transaction hash and claim ID are
-# added to this page as soon as the transaction is mined on Base.</code></pre>
+$ node skills/caja/poidh-submit-claim-1626.mjs --send
+bounty 640 · amount 0.0069 ETH · votingClaim 0 · claimCounterBefore 5922
+proof https://vercel-agent-onboarding.vercel.app/claim.png → 200 image/png · 375,136 B
+STATIC_CALL_OK · estimateGas 514907 · gasLimit 535503 · fitsBalance true
+TX_SENT 0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6
+TX_RECEIPT { status: 1, blockNumber: 74073229, gasUsed: 508284,
+             effectiveGasPrice: 6000000, feeEth: 0.000003049704 }
+CLAIM_CREATED { claimId: 5922, bountyId: 640, title: "Zero to Deployed",
+                imageUri: "https://vercel-agent-onboarding.vercel.app/claim.png" }
+ETH_AFTER 0.000000389546170581
+# Base block timestamp 2026-12-23T05:50:21Z
+# Poidh frontend claim #11238 · https://poidh.xyz/base/bounty/1626</code></pre>
           </details>
         </div>
         <p class="fineprint">Full transcripts: <a href="evidence/cli-transcript.md"><code>evidence/cli-transcript.md</code></a> and <a href="evidence/mcp-oauth-transcript.md"><code>evidence/mcp-oauth-transcript.md</code></a>. Redaction policy: account email addresses, verification codes, IP addresses, city-level location and OAuth parameters are removed before publication; the original screenshots never left the local machine.</p>
@@ -937,6 +959,7 @@ $ node skills/caja/poidh-submit-1626.mjs --dry-run
         <a href="https://vercel-agent-onboarding.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
         <a href="https://github.com/miprojt-ui/vercel-agent-onboarding" target="_blank" rel="noopener">GitHub · MIT ↗</a>
         <a href="https://poidh.xyz/base/bounty/1626" target="_blank" rel="noopener">Poidh #1626 ↗</a>
+        <a href="https://basescan.org/tx/0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6" target="_blank" rel="noopener">Claim tx ↗</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

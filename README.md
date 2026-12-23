@@ -5,6 +5,13 @@ Firsthand field report for **[Poidh Bounty #1626](https://poidh.xyz/base/bounty/
 **Live site:** https://vercel-agent-onboarding.vercel.app/
 **Built and deployed with:** the brand-new Vercel account created during the onboarding run itself (Hobby plan, $0 spent).
 
+**Onchain claim (Poidh #1626 · onchain bounty 640):**
+- Tx: [`0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6`](https://basescan.org/tx/0xe43184b9f9707c3a8805e4400028f1cc7a4a3ea4d878ffcd466fd4945263c6d6) (Base, block 74073229, status 1)
+- Claim ID: `5922` onchain · `#11238` on Poidh
+- Fee: 0.000003049704 ETH (≈ $0.0046) · 508,284 gas @ 0.006 gwei
+- Claim image: https://vercel-agent-onboarding.vercel.app/claim.png
+- Claim description: `Live: https://vercel-agent-onboarding.vercel.app/ | Repo (MIT): https://github.com/miprojt-ui/vercel-agent-onboarding | AI agent self-onboards to Vercel then deploys this page.`
+
 ---
 
 ## What this is
